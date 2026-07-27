@@ -30,7 +30,7 @@ export const Header: React.FC<HeaderProps> = ({
         <div className="flex items-center gap-3 cursor-pointer" onClick={() => setActiveStep('form')}>
           <div className="bg-gradient-to-tr from-sky-600 to-cyan-500 text-white font-extrabold text-xl px-3 py-1.5 rounded-xl shadow-md shadow-sky-500/20 flex items-center gap-1.5">
             <ShieldCheck className="w-5 h-5 text-sky-100" />
-            <span>WorQ</span>
+            <span>Digital WorQ</span>
           </div>
           <div className="hidden sm:block">
             <h1 className="text-sm font-bold text-slate-800 dark:text-slate-100 leading-none">

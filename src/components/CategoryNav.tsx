@@ -24,7 +24,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
   onStatusFilterChange
 }) => {
   return (
-    <aside className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-5 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto custom-scrollbar transition-colors">
+    <aside className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-4 sm:p-5 shadow-sm space-y-4 transition-colors">
       
       {/* SIDEBAR TITLE & PROGRESS */}
       <div className="space-y-3 pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -150,7 +150,7 @@ export const CategoryNav: React.FC<CategoryNavProps> = ({
         </button>
 
         {/* LIST OF CATEGORIES */}
-        <div className="space-y-1 mt-1 max-h-[380px] lg:max-h-none overflow-y-auto custom-scrollbar pr-0.5">
+        <div className="space-y-1 mt-1 pr-0.5">
           {categories.map((cat) => {
             const isSelected = selectedCategory === cat.category;
             const isFinished = cat.total > 0 && cat.answered === cat.total;

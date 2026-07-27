@@ -1,6 +1,7 @@
 {
-  "name": "WorQ Checklist - Inspección de Instalaciones",
-  "description": "Aplicación web profesional para inspección digital de instalaciones, gestión de evidencias, lectura de archivos Excel y generación de reportes PDF.",
+  "name": "Digital WorQ",
+  "description": "Digital WorQ - Inspección Digital de Instalaciones y Gestión de Calidad.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
+
