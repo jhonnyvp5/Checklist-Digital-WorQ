@@ -86,16 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           )}
 
-          {/* DOCS BUTTON */}
-          <button
-            onClick={onOpenDocs}
-            className="flex items-center gap-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 px-3 py-1.5 rounded-xl transition-colors"
-            title="Documentación de Arquitectura e Instrucciones"
-          >
-            <BookOpen className="w-4 h-4 text-sky-500" />
-            <span className="hidden sm:inline">Docs & Guía</span>
-          </button>
-
           {/* RESET / RESTART BUTTON */}
           <button
             onClick={onResetSession}
