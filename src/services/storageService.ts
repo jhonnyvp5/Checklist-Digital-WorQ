@@ -1,5 +1,6 @@
 import { InspectionSession, InspectionMetadata, InspectionItem, ItemResponse } from '../types/inspection';
 import { DEFAULT_METADATA, DEFAULT_CHECKLIST_ITEMS } from '../data/defaultChecklist';
+import { getSystemLocalDate, getSystemLocalTime } from '../utils/dateUtils';
 
 const STORAGE_KEY_CURRENT = 'worq_current_inspection_v1';
 const STORAGE_KEY_HISTORY = 'worq_inspection_history_v1';
@@ -81,9 +82,8 @@ export class StorageService {
   static resetCurrentSession(newItems?: InspectionItem[], keepMetadata: boolean = false): InspectionSession {
     const current = this.getCurrentSession();
     const itemsToUse = newItems || this.getCustomTemplate() || DEFAULT_CHECKLIST_ITEMS;
-    const now = new Date();
-    const currentDate = now.toISOString().split('T')[0];
-    const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    const currentDate = getSystemLocalDate();
+    const currentTime = getSystemLocalTime();
     
     const newMetadata: InspectionMetadata = keepMetadata ? {
       ...current.metadata,

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { InspectionMetadata, InspectionStats } from '../types/inspection';
-import { Building2, UserCheck, ShieldCheck, Calendar, Clock, Play, ArrowRight, FileSpreadsheet, Sparkles, Layers, AlertCircle } from 'lucide-react';
+import { Building2, UserCheck, ShieldCheck, Calendar, Clock, Play, ArrowRight, FileSpreadsheet, Sparkles, Layers, AlertCircle, RefreshCw } from 'lucide-react';
+import { getSystemLocalDate, getSystemLocalTime } from '../utils/dateUtils';
 
 interface MetadataFormProps {
   metadata: InspectionMetadata;
@@ -36,11 +37,10 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({
 }) => {
   const [showErrorAlert, setShowErrorAlert] = useState(false);
 
-  // Default fecha and hora to current moment if not set
+  // Default fecha and hora to current system moment if not set
   useEffect(() => {
-    const now = new Date();
-    const currentDate = now.toISOString().split('T')[0];
-    const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    const currentDate = getSystemLocalDate();
+    const currentTime = getSystemLocalTime();
 
     if (!metadata.fecha) {
       onChangeMetadata('fecha', currentDate);
@@ -53,9 +53,8 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({
   const isFieldEmpty = (val: string) => !val || val.trim() === '';
 
   const handleStart = () => {
-    const now = new Date();
-    const currentDate = now.toISOString().split('T')[0];
-    const currentTime = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    const currentDate = getSystemLocalDate();
+    const currentTime = getSystemLocalTime();
 
     let currentFecha = metadata.fecha;
     let currentHora = metadata.hora;
@@ -327,9 +326,18 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({
                 <Calendar className="w-3.5 h-3.5 text-sky-500" />
                 Fecha de Inspección *
               </span>
-              {showErrorAlert && isFieldEmpty(metadata.fecha) && (
-                <span className="text-[10px] text-rose-500 font-bold">Requerido</span>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeMetadata('fecha', getSystemLocalDate());
+                  if (showErrorAlert) setShowErrorAlert(false);
+                }}
+                className="text-[10px] font-bold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 flex items-center gap-1 cursor-pointer bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md border border-sky-200 dark:border-sky-800"
+                title="Actualizar a la fecha del sistema"
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>Fecha del sistema</span>
+              </button>
             </label>
             <input
               type="date"
@@ -353,9 +361,18 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({
                 <Clock className="w-3.5 h-3.5 text-sky-500" />
                 Hora de Inicio *
               </span>
-              {showErrorAlert && isFieldEmpty(metadata.hora) && (
-                <span className="text-[10px] text-rose-500 font-bold">Requerido</span>
-              )}
+              <button
+                type="button"
+                onClick={() => {
+                  onChangeMetadata('hora', getSystemLocalTime());
+                  if (showErrorAlert) setShowErrorAlert(false);
+                }}
+                className="text-[10px] font-bold text-sky-600 hover:text-sky-700 dark:text-sky-400 dark:hover:text-sky-300 flex items-center gap-1 cursor-pointer bg-sky-50 dark:bg-sky-950/60 px-2 py-0.5 rounded-md border border-sky-200 dark:border-sky-800"
+                title="Actualizar a la hora del sistema"
+              >
+                <RefreshCw className="w-3 h-3" />
+                <span>Hora del sistema</span>
+              </button>
             </label>
             <input
               type="time"

@@ -1,4 +1,5 @@
 import { InspectionItem, InspectionMetadata } from '../types/inspection';
+import { getSystemLocalDate, getSystemLocalTime } from '../utils/dateUtils';
 
 export const DEFAULT_METADATA: InspectionMetadata = {
   id: 'INS-' + Date.now(),
@@ -6,8 +7,8 @@ export const DEFAULT_METADATA: InspectionMetadata = {
   piso: '',
   administrador: '',
   inspector: '',
-  fecha: new Date().toISOString().split('T')[0],
-  hora: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false }),
+  fecha: getSystemLocalDate(),
+  hora: getSystemLocalTime(),
   codigoDocumento: 'WORQ-CHK-001',
   versionDoc: '01'
 };
