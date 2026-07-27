@@ -86,16 +86,6 @@ export const Header: React.FC<HeaderProps> = ({
             </div>
           )}
 
-          {/* EXCEL IMPORT BUTTON */}
-          <button
-            onClick={onOpenExcelImport}
-            className="flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/40 dark:hover:bg-emerald-900/60 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800 transition-colors"
-            title="Cargar nuevo archivo Excel de checklist"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-            <span className="hidden sm:inline">Cargar Excel</span>
-          </button>
-
           {/* DOCS BUTTON */}
           <button
             onClick={onOpenDocs}

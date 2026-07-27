@@ -164,14 +164,6 @@ export const MetadataForm: React.FC<MetadataFormProps> = ({
               </p>
             </div>
           </div>
-
-          <button
-            onClick={onOpenExcelModal}
-            className="hidden sm:flex items-center gap-1.5 text-xs font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 px-3 py-1.5 rounded-xl border border-emerald-200 dark:border-emerald-800/60 transition-colors"
-          >
-            <FileSpreadsheet className="w-4 h-4 text-emerald-600" />
-            <span>Cargar otro Excel</span>
-          </button>
         </div>
 
         {/* VALIDATION ERROR BANNER */}
